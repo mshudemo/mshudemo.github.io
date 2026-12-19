@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#120c1c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>泰国五日四晚 · 清迈到曼谷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #140e1c;
+      --night: #1b1228;
+      --card: rgba(255, 246, 232, 0.08);
+      --line: rgba(244, 205, 138, 0.22);
+      --gold: #f0c56e;
+      --gold-deep: #c9923a;
+      --saffron: #e07a3d;
+      --lotus: #e7a0b4;
+      --jade: #3cb8a4;
+      --cream: #f7efe2;
+      --muted: #cbbba6;
+      --white: #fffaf3;
+      --shadow: 0 18px 40px rgba(8, 4, 16, 0.35);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-t: env(safe-area-inset-top, 0px);
+      --nav-h: 72px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(224, 122, 61, 0.22), transparent 55%),
+        radial-gradient(900px 500px at -10% 20%, rgba(60, 184, 164, 0.16), transparent 50%),
+        linear-gradient(180deg, #120c1c 0%, #1a1226 42%, #140e1c 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a { font: inherit; color: inherit; }
+    button { border: 0; background: none; cursor: pointer; text-align: left; }
+    img { max-width: 100%; display: block; }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #fff6d8;
+      opacity: 0.55;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .lantern {
+      position: absolute;
+      width: 18px;
+      height: 24px;
+      border-radius: 40% 40% 46% 46%;
+      background: radial-gradient(circle at 50% 35%, #ffe7a8, #f0a24a 55%, #c45a22);
+      box-shadow: 0 0 18px rgba(240, 162, 74, 0.7);
+      animation: rise linear infinite;
+      opacity: 0.55;
+    }
+    .lantern::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -7px;
+      width: 1px;
+      height: 10px;
+      background: rgba(255, 220, 160, 0.7);
+      transform: translateX(-50%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 430px);
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(18px + var(--safe-t)) 16px calc(var(--nav-h) + 22px + var(--safe-b));
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 22px 20px 20px;
+      background:
+        linear-gradient(160deg, rgba(240, 197, 110, 0.16), rgba(27, 18, 40, 0.2) 42%),
+        linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .eyebrow i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--saffron);
+      box-shadow: 0 0 10px var(--saffron);
+    }
+    h1 {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(28px, 8.4vw, 34px);
+      line-height: 1.22;
+      margin: 12px 0 8px;
+      font-weight: 700;
+    }
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .meta {
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(20, 14, 28, 0.45);
+      border: 1px solid rgba(244, 205, 138, 0.14);
+    }
+    .meta small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .meta strong { font-size: 15px; }
+
+    .countdown {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tick {
+      text-align: center;
+      border-radius: 14px;
+      padding: 10px 4px;
+      background: rgba(240, 197, 110, 0.1);
+    }
+    .tick b {
+      display: block;
+      font-size: 20px;
+      color: var(--gold);
+    }
+    .tick span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .route-mini {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cream);
+      font-size: 13px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--jade);
+      box-shadow: 0 0 0 4px rgba(60, 184, 164, 0.18);
+    }
+    .dot.bkk { background: var(--saffron); box-shadow: 0 0 0 4px rgba(224, 122, 61, 0.18); }
+    .rail {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--jade), var(--gold), var(--saffron));
+      position: relative;
+    }
+    .rail::after {
+      content: "✈";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -58%);
+      font-size: 12px;
+    }
+
+    .section { margin-top: 22px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 20px;
+    }
+    .section-head span { color: var(--muted); font-size: 12px; }
+
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      min-width: 74px;
+      border-radius: 18px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      text-align: left;
+    }
+    .pill small { display: block; color: var(--muted); font-size: 11px; }
+    .pill b { font-size: 14px; }
+    .pill.active {
+      background: linear-gradient(180deg, rgba(240, 197, 110, 0.28), rgba(224, 122, 61, 0.16));
+      border-color: rgba(240, 197, 110, 0.55);
+    }
+
+    .day-card {
+      display: none;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,246,232,0.08), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .day-card.show { display: block; animation: fadeUp 0.35s ease; }
+    .day-banner {
+      padding: 18px 18px 14px;
+      background:
+        linear-gradient(135deg, rgba(60, 184, 164, 0.18), transparent 50%),
+        linear-gradient(180deg, rgba(240, 197, 110, 0.12), transparent);
+    }
+    .day-banner .kicker {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+    .day-banner h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 24px;
+      margin: 6px 0 6px;
+    }
+    .day-banner p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(20, 14, 28, 0.4);
+      border: 1px solid rgba(244, 205, 138, 0.18);
+    }
+
+    .timeline { padding: 8px 16px 16px; }
+    .item {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(244, 205, 138, 0.12);
+    }
+    .item:first-child { border-top: 0; }
+    .time {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      padding-top: 3px;
+    }
+    .item h4 { font-size: 16px; margin-bottom: 4px; }
+    .item .sum { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .detail {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(20, 14, 28, 0.45);
+      color: #eadcc8;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .item.open .detail { display: block; }
+    .item.open h4 { color: var(--gold); }
+
+    .map-card, .note-card, .pack-card {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      padding: 16px;
+    }
+    .city-block { margin-bottom: 14px; }
+    .city-block:last-child { margin-bottom: 0; }
+    .city-block h3 { font-size: 16px; margin-bottom: 8px; }
+    .place {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid rgba(244, 205, 138, 0.1);
+      font-size: 13px;
+    }
+    .place:first-of-type { border-top: 0; }
+    .place span { color: var(--muted); }
+
+    .pack-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-top: 1px solid rgba(244, 205, 138, 0.1);
+      text-align: left;
+    }
+    .pack-item:first-child { border-top: 0; }
+    .box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .pack-item.done .box { background: var(--gold); color: #2a1b0c; }
+    .pack-item.done .label { color: var(--muted); text-decoration: line-through; }
+    .label { font-size: 14px; }
+
+    .tips { display: grid; gap: 10px; }
+    .tip {
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: rgba(20, 14, 28, 0.4);
+      border: 1px solid rgba(244, 205, 138, 0.12);
+    }
+    .tip b { display: block; margin-bottom: 4px; color: var(--gold); font-size: 13px; }
+    .tip p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(100%, 430px);
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px calc(8px + var(--safe-b));
+      background: rgba(18, 12, 28, 0.88);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--line);
+    }
+    .nav button {
+      min-height: 48px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    .nav button.active {
+      color: var(--ink);
+      background: linear-gradient(180deg, #f3d08a, #e0a24d);
+      font-weight: 700;
+    }
+
+    .panel { display: none; }
+    .panel.show { display: block; }
+
+    .swipe-hint {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .ticket-card {
+      margin: 0 16px 16px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(240, 197, 110, 0.35);
+      background:
+        linear-gradient(160deg, rgba(240, 197, 110, 0.16), rgba(20, 14, 28, 0.35));
+    }
+    .ticket-card .kicker {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .ticket-card h4 {
+      font-size: 17px;
+      margin: 6px 0 4px;
+    }
+    .ticket-card p, .ticket-card li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .ticket-card ul {
+      margin: 10px 0 12px 18px;
+    }
+    .ticket-qr {
+      width: 148px;
+      height: 148px;
+      margin: 12px auto;
+      padding: 8px;
+      border-radius: 14px;
+      background: #fff;
+    }
+    .ticket-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ticket-actions a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ticket-actions .primary {
+      color: var(--ink);
+      background: linear-gradient(180deg, #f3d08a, #e0a24d);
+    }
+    .ticket-actions .ghost {
+      border: 1px solid var(--line);
+      background: rgba(20, 14, 28, 0.35);
+    }
+
+    .stay-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+    }
+    .day-card .stay-card { margin: 0 16px 16px; }
+    .stay-card .kicker {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .stay-card h3, .stay-card h4 {
+      font-size: 17px;
+      margin: 6px 0 4px;
+    }
+    .stay-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .stay-map {
+      width: 100%;
+      height: 180px;
+      border: 0;
+      border-radius: 14px;
+      margin: 12px 0;
+      background: #1b1228;
+    }
+    .stay-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stay-actions a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .stay-actions .primary {
+      color: var(--ink);
+      background: linear-gradient(180deg, #f3d08a, #e0a24d);
+    }
+    .stay-actions .ghost {
+      border: 1px solid var(--line);
+      background: rgba(20, 14, 28, 0.35);
+    }
+
+    .venue-card {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+    .day-card .venue-card { margin: 0 16px 16px; }
+    .venue-card .kicker {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+    .venue-card h3 {
+      font-size: 18px;
+      margin: 6px 0 4px;
+    }
+    .venue-card p, .venue-card li {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .venue-card ul { margin: 8px 0 0 18px; }
+    .venue-photos {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 -14px 12px;
+      padding: 0 14px 4px;
+      scrollbar-width: none;
+    }
+    .venue-photos::-webkit-scrollbar { display: none; }
+    .venue-photos img {
+      flex: 0 0 78%;
+      height: 168px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .venue-photos img.solo { flex-basis: 100%; }
+    .venue-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .venue-actions a {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .venue-actions .primary {
+      color: var(--ink);
+      background: linear-gradient(180deg, #f3d08a, #e0a24d);
+    }
+    .venue-actions .ghost {
+      border: 1px solid var(--line);
+      background: rgba(20, 14, 28, 0.35);
+    }
+    .venue-actions .wide { grid-column: 1 / -1; }
+
+    @keyframes rise {
+      from { transform: translateY(110vh) translateX(0); }
+      to { transform: translateY(-20vh) translateX(18px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.9; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (min-width: 431px) {
+      body { padding: 18px 0; }
+      .app { border-left: 1px solid rgba(244,205,138,0.08); border-right: 1px solid rgba(244,205,138,0.08); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="panel show" id="panel-home">
+      <header class="hero">
+        <div class="eyebrow"><i></i> THAILAND · 2026 / 27</div>
+        <h1>五日四晚<br />清迈跨年<br />曼谷收尾</h1>
+        <p class="lead">12月30日晚落地清迈，31日奶奶厨房与 CAD 天灯节，元旦南下曼谷，2日逛街网球，3日晚回程。</p>
+        <div class="meta-row">
+          <div class="meta"><small>出发</small><strong>12.30 晚 · 清迈</strong></div>
+          <div class="meta"><small>回程</small><strong>1.3 晚 · 返程</strong></div>
+        </div>
+        <div class="countdown" id="countdown" aria-live="polite"></div>
+        <div class="route-mini">
+          <span class="dot"></span> 清迈
+          <span class="rail"></span>
+          曼谷 <span class="dot bkk"></span>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>五日一眼看完</h2>
+          <span>点一天进入详情</span>
+        </div>
+        <div class="tips" id="overview-list"></div>
+      </section>
+    </section>
+
+    <section class="panel" id="panel-days">
+      <div class="section-head">
+        <h2>每日行程</h2>
+        <span>左右滑，或点日期</span>
+      </div>
+      <div class="day-pills" id="day-pills"></div>
+      <div id="day-cards"></div>
+      <p class="swipe-hint">点开每一项，可看当天节奏和提醒</p>
+    </section>
+
+    <section class="panel" id="panel-route">
+      <div class="section-head">
+        <h2>路线与落点</h2>
+        <span>两座城，一条线</span>
+      </div>
+      <div id="route-stays"></div>
+      <div id="route-venues"></div>
+      <article class="map-card" style="margin-top:14px">
+        <div class="city-block">
+          <h3>清迈 · 12.30 晚 — 1.1</h3>
+          <div class="place"><b>清迈机场</b><span>12.30 晚落地</span></div>
+          <div class="place"><b>泳池别墅</b><span>12.30 入住 · 1.1 退房</span></div>
+          <div class="place"><b>奶奶的厨房</b><span>12.31 08:30 接 · 约 13:30 回</span></div>
+          <div class="place"><b>CAD 接驳上车</b><span>12.31 17:30–18:30</span></div>
+          <div class="place"><b>CAD Cultural Center</b><span>Mae On · 天灯节</span></div>
+        </div>
+        <div class="city-block">
+          <h3>曼谷 · 1.1 — 1.3 晚</h3>
+          <div class="place"><b>清迈 → 曼谷</b><span>1.1 转场</span></div>
+          <div class="place"><b>Grande Centre Point Terminal 21</b><span>1.1 入住 · 1.3 退房</span></div>
+          <div class="place"><b>逛街</b><span>1.2 白天</span></div>
+          <div class="place"><b>网球备选</b><span>Ace of Clubs / Serve & Social</span></div>
+          <div class="place"><b>机场回程</b><span>1.3 晚上</span></div>
+        </div>
+      </article>
+      <section class="section">
+        <div class="section-head"><h2>转场提醒</h2></div>
+        <div class="tips">
+          <div class="tip"><b>1.1 清迈去曼谷</b><p>这天以交通为主。预留去机场、值机和落地后入住的时间，晚上把节奏放慢。</p></div>
+          <div class="tip"><b>1.3 晚上回程</b><p>白天不要排太满。按航班时间倒推退房、去机场，网球和购物战利品提前收进行李。</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel" id="panel-notes">
+      <div class="section-head">
+        <h2>行前备忘</h2>
+        <span>勾选会记在这台手机上</span>
+      </div>
+      <article class="pack-card" id="pack-list"></article>
+      <section class="section">
+        <div class="section-head"><h2>当天提醒</h2></div>
+        <div class="tips">
+          <div class="tip"><b>奶奶的厨房</b><p>半天早课：8:30–9:00 接人，大约 13:30–14:00 送回。别墅在 Hang Dong，订课时要确认能不能上门接。课程含逛市场、农场和做菜。</p></div>
+          <div class="tip"><b>CAD 跨年天灯节</b><p>已出票 4 张 Elite，座位 BEC37–40，含接驳。17:30 在 Central Chiang Mai Airport、Go Wholesale 停车场前上车。场地在 Mae On 的 CAD Cultural Center。清迈晚上会凉，带薄外套，入场打开电子票。</p></div>
+          <div class="tip"><b>网球日</b><p>1.2 场地还没定，备选是 Ace of Clubs 或 Serve & Social。两家都要提前订场，必须穿网球鞋。球拍可租，替换衣服单独装。</p></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="主导航">
+    <button class="active" data-panel="home">总览</button>
+    <button data-panel="days">行程</button>
+    <button data-panel="route">路线</button>
+    <button data-panel="notes">备忘</button>
+  </nav>
+
+  <script>
+    const days = [
+      {
+        id: "d1",
+        date: "12.30",
+        week: "周三",
+        title: "落地清迈",
+        city: "清迈",
+        blurb: "晚上抵达，先安顿下来。跨年的体力留给明天。",
+        chips: ["抵达", "入住", "早休息"],
+        stay: "cnx",
+        items: [
+          { time: "晚上", title: "落地清迈机场", sum: "入境、取行李，导航去别墅。", detail: "这晚没有硬性安排。出关后打开下方地图，导航到清迈泳池别墅。别墅支持自助入住，机场过去大约 15 分钟。" },
+          { time: "夜间", title: "入住休息", sum: "放下行李，把节奏放慢。", detail: "长途飞行后优先睡觉。若还有精神，只在住处附近短走，不安排远距离夜游。" }
+        ]
+      },
+      {
+        id: "d2",
+        date: "12.31",
+        week: "周四",
+        title: "厨房与天灯",
+        city: "清迈",
+        blurb: "上午做菜，下午补觉，傍晚去 Mae On 放天灯跨年。",
+        chips: ["奶奶厨房", "午休", "CAD 跨年"],
+        ticket: true,
+        stay: "cnx",
+        venue: "grandma",
+        items: [
+          { time: "08:30", title: "奶奶的厨房", sum: "接人后上课，大约 13:30 送回。", detail: "半天早课。8:30–9:00 接人，先逛市场，再去 Saraphi 的农场做菜。大约 13:30–14:00 送回。别墅在 Hang Dong，订课时确认能否上门接。穿方便活动的衣服。" },
+          { time: "下午", title: "回别墅休息", sum: "给晚上的跨年留体力。", detail: "回到清迈别墅洗澡、午睡。门票含接驳，按 17:30 上车倒推出门时间。带上电子票、外套、充电宝。不要再排景点。" },
+          { time: "17:30", title: "CAD 跨年天灯节", sum: "接驳上车，活动至午夜。座位 BEC37–40。", detail: "4 张 Elite 票，持票人 Meisen SHU & party 4，座位 BEC37 至 BEC40。17:30 在 Central Chiang Mai Airport、Go Wholesale 停车场前上车，接驳时段到 18:30。场地是 Mae On 的 CAD Cultural Center。入场打开下方电子票。" }
+        ]
+      },
+      {
+        id: "d3",
+        date: "1.1",
+        week: "周五",
+        title: "南下曼谷",
+        city: "转场",
+        blurb: "元旦把清迈的慢，换成曼谷的亮。",
+        chips: ["退房", "飞曼谷", "入住"],
+        stay: "bkk",
+        items: [
+          { time: "白天", title: "清迈前往曼谷", sum: "以交通和入住为主。", detail: "按航班或车次倒推别墅退房时间。前一晚跨年较晚，这天不要再塞景点。落地曼谷后导航去 Grande Centre Point Terminal 21。" },
+          { time: "晚上", title: "曼谷安顿", sum: "轻松吃饭，早点休息。", detail: "酒店连着 Terminal 21，附近就是 Asok。逛街和网球都在第二天。今晚只处理入住、换汇或交通卡。" }
+        ]
+      },
+      {
+        id: "d4",
+        date: "1.2",
+        week: "周六",
+        title: "逛街与网球",
+        city: "曼谷",
+        blurb: "白天把城市逛开，再上场打一场。",
+        chips: ["购物", "网球", "曼谷"],
+        stay: "bkk",
+        venue: "tennis",
+        items: [
+          { time: "白天", title: "逛街", sum: "按体力安排商圈和想买的东西。", detail: "曼谷商场之间车程不短，一天抓一到两个区域更从容。战利品先放回住处，再去球场，避免提着袋子打球。" },
+          { time: "球场", title: "网球", sum: "Ace of Clubs 或 Serve & Social，待定。", detail: "两家都是室内场，要提前订。Ace of Clubs 在 Rama IV，离 Asok 更近；Serve & Social 在 Phatthanakan 32。必须穿网球鞋，球拍可租。" }
+        ]
+      },
+      {
+        id: "d5",
+        date: "1.3",
+        week: "周日",
+        title: "晚上回程",
+        city: "返程",
+        blurb: "白天留白，晚上把这五日收进行李。",
+        chips: ["自由", "退房", "回程"],
+        stay: "bkk",
+        items: [
+          { time: "白天", title: "弹性活动", sum: "补逛、补吃，或在住处休息。", detail: "回程在晚上，白天不要安排走不开的项目。把购物和球具收箱，确认护照、登机信息和酒店寄存。" },
+          { time: "晚上", title: "回程", sum: "按航班时间前往机场。", detail: "国际航班建议预留充足去机场时间。曼谷晚高峰容易堵，宁可早到。五日行程在今晚收束。" }
+        ]
+      }
+    ];
+
+    const overview = [
+      ["12.30 周三", "晚上落地清迈，入住泳池别墅。"],
+      ["12.31 周四", "08:30 奶奶厨房接人，下午回别墅，傍晚 CAD 天灯节。"],
+      ["1.1 周五", "清迈前往曼谷，入住 Grande Centre Point Terminal 21。"],
+      ["1.2 周六", "曼谷逛街，网球备选 Ace of Clubs 或 Serve & Social。"],
+      ["1.3 周日", "白天弹性活动，晚上回程。"]
+    ];
+
+    const stays = {
+      cnx: {
+        kicker: "清迈住宿 · 12.30 入住 — 1.1 退房",
+        name: "意式四卧泳池别墅",
+        detail: "Hang Dong · Nong Kwai · 机场约 15 分钟 · 自助入住 · 坐标 18.728160, 98.942630",
+        lat: 18.728160,
+        lng: 98.942630,
+        query: "18.728160,98.942630"
+      },
+      bkk: {
+        kicker: "曼谷住宿 · 1.1 入住 — 1.3 退房",
+        name: "Grande Centre Point Terminal 21",
+        detail: "曼谷素坤逸航站21中心酒店 · 2 Soi Sukhumvit 19 · BTS Asok",
+        lat: 13.73824,
+        lng: 100.56061,
+        query: "Grande Centre Point Terminal 21 Bangkok"
+      }
+    };
+
+    function venueCard(kind) {
+      if (kind === "grandma") {
+        return `
+          <article class="venue-card">
+            <div class="venue-photos">
+              <img src="assets/grandma-hero.jpg" alt="奶奶的厨房烹饪课" />
+              <img src="assets/grandma-class.jpg" alt="奶奶的厨房农场采摘" />
+            </div>
+            <div class="kicker">12.31 半天早课 · SARAPHI</div>
+            <h3>奶奶的厨房 Grandma's Home Cooking School</h3>
+            <p>清迈经典泰菜课。逛市场、走农场、自己做汤、炒菜、咖喱和甜点，中午吃自己做的。</p>
+            <ul>
+              <li>8:30–9:00 接人，大约 13:30–14:00 送回</li>
+              <li>地址：172/7 Moo.8, Saraphi, Chiang Mai</li>
+              <li>别墅在 Hang Dong，订课时确认能否上门接</li>
+            </ul>
+            <iframe class="stay-map" src="https://maps.google.com/maps?q=Grandma's%20Home%20Cooking%20School%20Chiang%20Mai&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="奶奶的厨房 地图"></iframe>
+            <div class="venue-actions">
+              <a class="primary" href="https://www.grandmascookingschool.com/half-day-course-morning-session" target="_blank" rel="noopener">看课程介绍</a>
+              <a class="ghost" href="https://www.google.com/maps/dir/?api=1&destination=Grandma%27s%20Home%20Cooking%20School%20Chiang%20Mai" target="_blank" rel="noopener">开始导航</a>
+              <a class="ghost wide" href="https://www.grandmascookingschool.com/" target="_blank" rel="noopener">打开官网</a>
+            </div>
+          </article>
+        `;
+      }
+      return `
+        <article class="venue-card">
+          <div class="venue-photos">
+            <img class="solo" src="assets/ace-1.png" alt="Ace of Clubs 蓝色球场" />
+          </div>
+          <div class="kicker">网球备选 A · RAMA IV</div>
+          <h3>Ace of Clubs</h3>
+          <p>Rama IV 室内场，5 片 ITF 球场。离 Asok 酒店更近，适合 1.2 打完再回 Terminal 21。</p>
+          <ul>
+            <li>4182/5-8 Rama IV Rd, Khlong Toei</li>
+            <li>每天 6:00–23:00 · 约 650–750 泰铢/小时</li>
+            <li>官网注册后订场，必须穿网球鞋</li>
+          </ul>
+          <iframe class="stay-map" src="https://maps.google.com/maps?q=Ace%20of%20Clubs%20Bangkok&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ace of Clubs 地图"></iframe>
+          <div class="venue-actions">
+            <a class="primary" href="https://aceofclubsbkk.com/" target="_blank" rel="noopener">打开官网订场</a>
+            <a class="ghost" href="https://www.google.com/maps/dir/?api=1&destination=Ace%20of%20Clubs%20Bangkok" target="_blank" rel="noopener">开始导航</a>
+          </div>
+        </article>
+        <article class="venue-card">
+          <div class="venue-photos">
+            <img class="solo" src="assets/serve-hero.jpg" alt="Serve and Social 球场" />
+          </div>
+          <div class="kicker">网球备选 B · PHATTHANAKAN 32</div>
+          <h3>Serve & Social</h3>
+          <p>Wilson 室内场，6 片空调硬地。打完可以在咖啡和社区空间坐一会儿。</p>
+          <ul>
+            <li>32 Soi Phatthanakan 32, Suan Luang</li>
+            <li>每天 6:00–24:00 · 周六约 750 泰铢/小时</li>
+            <li>LINE 或电话订场：095 884 2727</li>
+          </ul>
+          <iframe class="stay-map" src="https://maps.google.com/maps?q=13.7245814,100.6237828&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Serve and Social 地图"></iframe>
+          <div class="venue-actions">
+            <a class="primary" href="https://www.google.com/maps/dir/?api=1&destination=13.7245814,100.6237828" target="_blank" rel="noopener">开始导航</a>
+            <a class="ghost" href="https://thestandard.co/life/serve-social-bangkok-wilson-tennis-club/" target="_blank" rel="noopener">看球场介绍</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function stayCard(key) {
+      const s = stays[key];
+      const gNav = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.query)}`;
+      const apple = `https://maps.apple.com/?daddr=${s.lat},${s.lng}&q=${encodeURIComponent(s.name)}`;
+      const embed = `https://maps.google.com/maps?q=${s.lat},${s.lng}&z=16&output=embed`;
+      return `
+        <article class="stay-card">
+          <div class="kicker">${s.kicker}</div>
+          <h3>${s.name}</h3>
+          <p>${s.detail}</p>
+          <iframe class="stay-map" src="${embed}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${s.name} 地图"></iframe>
+          <div class="stay-actions">
+            <a class="primary" href="${gNav}" target="_blank" rel="noopener">开始导航</a>
+            <a class="ghost" href="${apple}" target="_blank" rel="noopener">Apple 地图</a>
+          </div>
+        </article>
+      `;
+    }
+
+    const packs = [
+      "护照与行程确认单",
+      "奶奶厨房：舒适衣物与薄外套",
+      "天灯节电子票、外套、充电宝",
+      "网球拍、球鞋、替换衣服",
+      "常用药与防晒",
+      "1.1 清迈到曼谷的交通确认",
+      "1.3 晚回程航班与去机场时间"
+    ];
+
+    const sky = document.getElementById("sky");
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = Math.random() * 3 + "s";
+      sky.appendChild(s);
+    }
+    for (let i = 0; i < 9; i++) {
+      const l = document.createElement("span");
+      l.className = "lantern";
+      l.style.left = 6 + Math.random() * 88 + "%";
+      l.style.animationDuration = 11 + Math.random() * 10 + "s";
+      l.style.animationDelay = -Math.random() * 12 + "s";
+      l.style.transform = `scale(${0.7 + Math.random() * 0.7})`;
+      sky.appendChild(l);
+    }
+
+    const countdownEl = document.getElementById("countdown");
+    const target = new Date("2026-12-30T19:00:00+07:00").getTime();
+    function renderCountdown() {
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+      const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+      const m = Math.floor(diff / 60000); diff -= m * 60000;
+      const s = Math.floor(diff / 1000);
+      const cells = now >= target
+        ? [["行程", "进行中"], ["清迈", "→"], ["曼谷", "→"], ["回程", "1.3"]]
+        : [[d, "天"], [h, "时"], [m, "分"], [s, "秒"]];
+      countdownEl.innerHTML = cells.map(([a, b]) => `<div class="tick"><b>${a}</b><span>${b}</span></div>`).join("");
+    }
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+
+    document.getElementById("overview-list").innerHTML = overview.map(([t, p], i) =>
+      `<button class="tip" data-jump="${i}"><b>${t}</b><p>${p}</p></button>`
+    ).join("");
+    document.getElementById("route-stays").innerHTML = stayCard("cnx") + stayCard("bkk");
+    document.getElementById("route-venues").innerHTML = venueCard("grandma") + venueCard("tennis");
+
+    const pills = document.getElementById("day-pills");
+    const cards = document.getElementById("day-cards");
+    pills.innerHTML = days.map((d, i) =>
+      `<button class="pill${i === 0 ? " active" : ""}" data-day="${i}"><small>${d.week} · ${d.city}</small><b>${d.date}</b></button>`
+    ).join("");
+    cards.innerHTML = days.map((d, i) => `
+      <article class="day-card${i === 0 ? " show" : ""}" data-card="${i}">
+        <div class="day-banner">
+          <div class="kicker">DAY ${i + 1} · ${d.date} ${d.week}</div>
+          <h3>${d.title}</h3>
+          <p>${d.blurb}</p>
+          <div class="chips">${d.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+        </div>
+        <div class="timeline">
+          ${d.items.map((it, j) => `
+            <button class="item" data-item="${i}-${j}">
+              <div class="time">${it.time}</div>
+              <div>
+                <h4>${it.title}</h4>
+                <div class="sum">${it.sum}</div>
+                <div class="detail">${it.detail}</div>
+              </div>
+            </button>
+          `).join("")}
+        </div>
+        ${d.venue ? venueCard(d.venue) : ""}
+        ${d.stay ? stayCard(d.stay) : ""}
+        ${d.ticket ? `
+          <aside class="ticket-card">
+            <div class="kicker">已出票 · 4 张 · ELITE</div>
+            <h4>CAD New Year Countdown 2027</h4>
+            <p>2026.12.31 · Meisen SHU & party 4 · 座位 BEC37–40</p>
+            <img class="ticket-qr" src="https://cdn.faceticket.net/qr/November2026/1423114q4.png" alt="天灯节电子票二维码" />
+            <ul>
+              <li>门票含接驳，17:30 上车，接驳时段至 18:30</li>
+              <li>上车点：Central Chiang Mai Airport，Go Wholesale 停车场前</li>
+              <li>场地：CAD Cultural Center, Mae On</li>
+            </ul>
+            <div class="ticket-actions">
+              <a class="primary" href="https://got.ee/en/ticket/6b0a28527649f/?vt=ticket.topdestinations@gmail.com&b=1" target="_blank" rel="noopener">打开电子票</a>
+              <a class="ghost" href="https://www.google.com/maps?q=18.766364,+99.242175" target="_blank" rel="noopener">场馆地图</a>
+            </div>
+          </aside>
+        ` : ""}
+      </article>
+    `).join("");
+
+    let currentDay = 0;
+    function showDay(i) {
+      currentDay = (i + days.length) % days.length;
+      document.querySelectorAll(".pill").forEach((el, idx) => el.classList.toggle("active", idx === currentDay));
+      document.querySelectorAll(".day-card").forEach((el, idx) => el.classList.toggle("show", idx === currentDay));
+      document.querySelector(`.pill[data-day="${currentDay}"]`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+
+    pills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (btn) showDay(Number(btn.dataset.day));
+    });
+    cards.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const item = e.target.closest(".item");
+      if (item) item.classList.toggle("open");
+    });
+
+    let touchX = null;
+    cards.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    cards.addEventListener("touchend", (e) => {
+      if (touchX == null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showDay(currentDay + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, { passive: true });
+
+    const panels = document.querySelectorAll(".panel");
+    const navBtns = document.querySelectorAll(".nav button");
+    function showPanel(name) {
+      panels.forEach(p => p.classList.toggle("show", p.id === "panel-" + name));
+      navBtns.forEach(b => b.classList.toggle("active", b.dataset.panel === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    navBtns.forEach(btn => btn.addEventListener("click", () => showPanel(btn.dataset.panel)));
+    document.getElementById("overview-list").addEventListener("click", (e) => {
+      const tip = e.target.closest("[data-jump]");
+      if (!tip) return;
+      showPanel("days");
+      showDay(Number(tip.dataset.jump));
+    });
+
+    const packList = document.getElementById("pack-list");
+    const saved = JSON.parse(localStorage.getItem("thai-trip-pack") || "[]");
+    packList.innerHTML = packs.map((label, i) =>
+      `<button class="pack-item${saved[i] ? " done" : ""}" data-pack="${i}"><span class="box">${saved[i] ? "✓" : ""}</span><span class="label">${label}</span></button>`
+    ).join("");
+    packList.addEventListener("click", (e) => {
+      const row = e.target.closest(".pack-item");
+      if (!row) return;
+      row.classList.toggle("done");
+      row.querySelector(".box").textContent = row.classList.contains("done") ? "✓" : "";
+      const state = [...packList.querySelectorAll(".pack-item")].map(el => el.classList.contains("done"));
+      localStorage.setItem("thai-trip-pack", JSON.stringify(state));
+    });
+  </script>
+</body>
+</html>
